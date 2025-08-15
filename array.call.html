@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Man U Super Cool Game!!!</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <style>
+        body {
+            background-image: image(1368656.jpeg);
+            background-size: cover;
+            font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+            text-align: center;
+        }
+
+        h1 {
+            color: #DA291C;
+            font-size: 40px;
+            text-shadow: 2px 2px #000000;
+        }
+
+        h2 {
+            color: #FFFFFF;
+            font-size: 28px;
+            text-shadow: 1px 1px #DA291C;
+        }
+
+        .box {
+            background-color: rgba(0, 0, 0, 0.8);
+            padding: 15px;
+            margin: 10px auto;
+            width: 70%;
+            border: 4px solid #DA291C;
+            border-radius: 10px;
+        }
+
+        button {
+            background-color: #DA291C;
+            color: #FFFFFF;
+            padding: 8px 15px;
+            font-size: 16px;
+            border: 2px solid #000000;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #B22222;
+
+        }
+
+        input {
+            padding: 5px;
+            font-size: 14px;
+            background-color: #eb0b0b;
+            color: #000000;
+            border: 2px solid #DA291C;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        li {
+            font-size: 18px;
+            color: #ff2b2b;
+            margin: 8px;
+        }
+
+        .logo {
+            margin: 10px;
+            max-width: 100px;
+        }
+    </style>
+</head>
+
+<body>
+    <img src="https://upload.wikimedia.org/wikipedia/en/7/7a/Manchester_United_FC_crest.svg" alt="Man U Logo"
+        class="logo">
+    <h1>Manchester United Team Game</h1>
+    <p>More Instant info about our team. Try it NOW!!!</p>
+
+    <div class="box">
+        <h2>Man U Players (Arrays!)</h2>
+        <ul id="teamList"></ul>
+        <button onclick="addPlayer()">Add a Man U Star!</button>
+    </div>
+
+    <div class="box">
+        <h2>Man U Lineup (Array Stuff!)</h2>
+        <p id="lineupText"></p>
+        <button onclick="doLineup()">Show Lineup!</button>
+    </div>
+
+    <div class="box">
+        <h2>Goal Streak (Call Stack!)</h2>
+        <input type="number" id="games" value="3">
+        <button onclick="runStreak()">Score Goals!</button>
+        <p id="streakText"></p>
+    </div>
+
+    <script>
+        function shootConfetti() {
+            confetti({
+                particleCount: 100,
+                spread: 100,
+                colors: ['#DA291C', '#FFFFFF', '#000000']
+            });
+        }
+
+        let myTeam = [
+            { name: "Bruno Fernandes", goals: Math.round(Math.random() * 10) },
+            { name: "Rasmus Højlund", goals: Math.round(Math.random() * 10) },
+            { name: "Alejandro Garnacho", goals: Math.round(Math.random() * 10) }
+        ];
+
+        function addPlayer() {
+            shootConfetti();
+            let newPlayers = ["Joshua Zirkzee", "Marcus Rashford", "Amad Diallo"];
+            let newPlayer = newPlayers[Math.floor(Math.random() * newPlayers.length)];
+            myTeam.push({ name: newPlayer, goals: Math.round(Math.random() * 10) });
+            let list = document.getElementById('teamList');
+            list.innerHTML = '';
+            for (let i = 0; i < myTeam.length; i++) {
+                let li = document.createElement('li');
+                li.innerText = '⚽ ' + myTeam[i].name + ' scored ' + myTeam[i].goals + ' goals!';
+                list.appendChild(li);
+            }
+        }
+
+        function doLineup() {
+            shootConfetti();
+            let lineup = [
+                "Onana",
+                "Dalot", "De Ligt", "Martínez", "Shaw",
+                "Casemiro", "Mainoo", "Fernandes",
+                "Garnacho", "Højlund", "Rashford"
+            ];
+            let text = document.getElementById('lineupText');
+            text.innerHTML = 'Man U Lineup: ' + lineup.join(' | ') + '<br>';
+            lineup.pop(); 
+            text.innerHTML += 'After Sub: ' + lineup.join(' | ');
+        }
+
+        
+        function scoreGoals(games, goal = 1) {
+            console.log('Game ' + games + ', Goals: ' + goal);
+            if (games <= 1) return goal;
+            return goal + scoreGoals(games - 1, Math.round(goal * 1.5));
+        }
+
+        function runStreak() {
+            shootConfetti();
+            let games = document.getElementById('games').value;
+            let text = document.getElementById('streakText');
+            if (games < 1) {
+                text.innerHTML = 'Pick some games, mate!';
+                return;
+            }
+            let total = scoreGoals(games);
+            text.innerHTML = '⚽ ' + games + ' games scored ' + total + ' goals!';
+        }
+    </script>
+</body>
+
+</html>
